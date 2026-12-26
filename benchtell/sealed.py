@@ -85,11 +85,25 @@ def step_rulings(work):
     print("dropped", dict(count), "| to score", sum(c["in_time"] for c in k), "| no ruling in time", sum(not c["in_time"] for c in k))
 
 
+def step_extra(work):
+    """Amendment 1: read circuit judges' names loosely where a visiting judge made the strict reader give up."""
+    known = set(model.load("rivals.json")["rates"]["judge"])
+    d = json.load(open(work / "cases_ruled.json"))
+    out = {}
+    for c in d["cases"]:
+        if c.get("drop") == "panel unreadable":
+            head, _ = rulings.read_pdf(fetch.get(fetch.SITE + "/" + c["pdf"]))
+            out[c["num"] + "_" + c["date"]] = rulings.loose_panel(head, known)
+            time.sleep(0.4)
+    json.dump(out, open(work / "extra.json", "w"))
+    print(len(out), "cases,", Counter(len(v) for v in out.values()), "circuit judges read")
+
+
 def step_audio(work, models, shard=0, shards=1):
     m = fetch.models(models)
     vad, spk = voice.session(m / "silero_vad.onnx"), voice.session(m / "campp.onnx")
     (work / "timelines").mkdir(exist_ok=True)
-    cases = [c for c in json.load(open(work / "cases_ruled.json"))["cases"] if "drop" not in c]
+    cases = [c for c in json.load(open(work / "cases_ruled.json"))["cases"] if c.get("drop", "panel unreadable") == "panel unreadable"]
     cases = [cases[i] for i in np.random.default_rng(0).permutation(len(cases))]
     for c in cases[shard::shards]:
         f = work / "timelines" / f"{c['num']}_{c['date']}.npz"
@@ -101,13 +115,16 @@ def step_audio(work, models, shard=0, shards=1):
             print("error", c["num"], repr(e)[:120], flush=True)
 
 
-def step_score(work, out, prints):
+def step_score(work, out, prints, extra=False):
     prints = dict(np.load(prints))
     Z, V = model.load("model.json")["models"], model.load("rivals.json")
     d = json.load(open(work / "cases_ruled.json"))
     rows, count = [], Counter(d["count"])
+    loose = json.load(open(work / "extra.json")) if extra else {}
     for c in d["cases"]:
-        if "drop" in c:
+        if c["num"] + "_" + c["date"] in loose:
+            c = dict(c, panel=None, read=loose[c["num"] + "_" + c["date"]])  # voices named without a panel list; rival still gets the names
+        elif "drop" in c:
             continue
         f = work / "timelines" / f"{c['num']}_{c['date']}.npz"
         if not f.exists():
@@ -116,7 +133,7 @@ def step_score(work, out, prints):
         t = dict(np.load(f))
         x = features.features(t, prints, c.get("panel"))
         dur = float(t["dur"]) / 60
-        rec = model.record(V["rates"], c["origin"], c.get("panel") or [])
+        rec = model.record(V["rates"], c["origin"], c.get("panel") or c.get("read") or [])
         r = dict(c, y=int(c["cls"] != "affirm") if "cls" in c else None, scored=x is not None, length=dur, record=rec, combined=model.logit_score(V["combined"], dict(record=rec, dur=dur)))
         if x:
             r |= dict(x, model=model.logit_score(Z["simple3"], x), prereg8=model.logit_score(Z["prereg8"], x))
@@ -150,9 +167,9 @@ def step_score(work, out, prints):
     a, g = R["all"]["auc"]["model"][0], R["all"]["model_minus"]
     R["marks"] = dict(auc_at_least_070=bool(a >= 0.70), **{f"beats_{n}": bool(g[n][1] > 0) for n in ("combined", "length", "record")})
     R["PASS"] = all(R["marks"].values())
-    json.dump(R, open(out / "sealed_test.json", "w"), indent=1)
+    json.dump(R, open(out / f"sealed_test{'_plus_visiting' if extra else ''}.json", "w"), indent=1)
     cols = ["num", "date", "origin", "doc", "lag", "in_time", "scored", "disposition", "cls", "y", "jA", "jB", "minB", "length", "record", "combined", "model", "prereg8"]
-    with open(out / "sealed_cases.csv", "w", newline="", encoding="utf8") as f:
+    with open(out / f"sealed_cases{'_plus_visiting' if extra else ''}.csv", "w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, cols, extrasaction="ignore")
         w.writeheader()
         w.writerows({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()} for r in rows)

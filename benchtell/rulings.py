@@ -42,6 +42,13 @@ def panel(head):
     return re.findall(r"\b[A-Z][A-Z’'O]{2,}\b", s)[:3]
 
 
+def loose_panel(head, known):
+    """Known circuit judges named in the panel line, whatever the spacing, line breaks or visiting judges."""
+    m = re.search(r"(?:Before|CURIAM\s*\()(.{5,260})", head, re.S)
+    s = re.sub(r"[^A-Z]", "", re.split(r"\d|AFFIRMED|\.\s*\n", m.group(1))[0].upper()) if m else ""
+    return sorted(k for k in known if re.sub(r"[^A-Z]", "", k) in s)[:3]
+
+
 def en_banc(head):
     """More than three judges named between 'Before' and the 'Judges.' that closes the list."""
     m = re.search(r"Before\s+(.{5,500}?)Judges\s*\.", head, re.S)

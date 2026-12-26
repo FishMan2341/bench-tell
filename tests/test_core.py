@@ -99,3 +99,9 @@ def test_forecast_keeps_only_company_against_company():
 def test_waiting_raises_the_odds():
     w = model.load("rivals.json")["waiting"]
     assert forecast.waiting_prob(w, -1.0, 40) > model.prob(-1.0)
+
+
+def test_loose_panel_reads_visiting_judge_panels():
+    k = {"MOORE", "CHEN", "REYNA", "STOLL", "CUNNINGHAM", "DYK"}
+    assert rulings.loose_panel("PER CURIAM (MOORE, Chief Judge, CHEN, Circuit \nJudge, and BARNETT, Judge1). \nAFFIRMED.", k) == ["CHEN", "MOORE"]
+    assert rulings.loose_panel("PER CURIAM (R EYNA , STOLL , and CUNNINGHAM , Cir- \ncuit Judges ). \nAFFIRMED.", k) == ["CUNNINGHAM", "REYNA", "STOLL"]

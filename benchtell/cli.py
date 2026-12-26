@@ -5,7 +5,7 @@ from pathlib import Path
 def main(argv=None):
     p = argparse.ArgumentParser(prog="bench-tell", description="Score Federal Circuit patent arguments from the sound of the courtroom.")
     s = p.add_subparsers(dest="cmd", required=True)
-    for c in ("list", "rulings", "audio", "score", "forecast"):
+    for c in ("list", "rulings", "audio", "score", "extra", "score-extra", "forecast"):
         q = s.add_parser(c, help=f"{c} step")
         q.add_argument("--work", type=Path, default=Path("work"))
         q.add_argument("--models", type=Path, default=Path("models"))
@@ -23,6 +23,10 @@ def main(argv=None):
         sealed.step_rulings(a.work)
     elif a.cmd == "audio":
         sealed.step_audio(a.work, a.models, a.shard, a.shards)
+    elif a.cmd == "extra":
+        sealed.step_extra(a.work)
+    elif a.cmd == "score-extra":
+        sealed.step_score(a.work, a.out, a.prints, extra=True)
     elif a.cmd == "forecast":
         from . import forecast
         forecast.run(a.work, a.models, a.prints, a.out)
