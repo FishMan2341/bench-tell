@@ -1,0 +1,14 @@
+.venv
+venv
+work/
+models/
+*.onnx
+*.bin
+*.mp3
+*.wav
+*voiceprint*.npz
+__pycache__
+*.egg-info
+build
+dist
+.pytest_cache
