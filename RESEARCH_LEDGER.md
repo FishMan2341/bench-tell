@@ -67,6 +67,8 @@ The scouting report said 22-1253 was part of the en banc LKQ v. GM argument. It 
 ## Forecasts
 - Judges are recognised without the panel list, since undecided cases have none. On 343 earlier cases this changed nothing: same AUC (0.83), scores correlate 0.999.
 - Undecided recordings were processed on the laptop, not on GitHub: the timelines hold voice centres and scoring needs the private voice prints.
+- Checked afterwards who appealed in all 46. 5 had already been closed by order, which the filter missed because it looked only for opinions and Rule 36 judgments. 3 are not patent appeals. 6 of the remaining 38 look mis-split between the sides. The probabilities stand. See FORECAST.md.
+- The transcripts used for that check are not published. The court says the recording is the only record.
 
 ## Prior work read
 - Venter 2017 (Seventh Circuit, 100 arguments, hand counts) shows the basic effect outside the Supreme Court. Any claim to have discovered it would be wrong.

@@ -1,0 +1,6 @@
+{
+ "23-2151": {"button": "Home Depot v. Lynk Labs", "appellant": "Home Depot", "appellee": "Lynk Labs", "from": "Home Depot asked the Patent Office to cancel a Lynk Labs patent, lost on one part of it, and appealed."},
+ "23-2185": {"button": "Lynk Labs v. Home Depot", "appellant": "Lynk Labs", "appellee": "Home Depot", "from": "Same two companies, same three judges, same day. This time Lynk Labs had lost at the Patent Office and appealed."},
+ "24-2088": {"button": "Valve v. Ironburg", "appellant": "Valve", "appellee": "Ironburg", "from": "Ironburg sued Valve over a game controller. A trial court barred two of Valve's defences, and Valve appealed."},
+ "23-2177": {"button": "Epic Games v. IngenioShare", "appellant": "Epic Games", "appellee": "IngenioShare", "from": "Epic Games asked the Patent Office to cancel three IngenioShare patents, lost, and appealed."}
+}
