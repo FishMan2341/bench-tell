@@ -67,8 +67,12 @@ The scouting report said 22-1253 was part of the en banc LKQ v. GM argument. It 
 ## Forecasts
 - Judges are recognised without the panel list, since undecided cases have none. On 343 earlier cases this changed nothing: same AUC (0.83), scores correlate 0.999.
 - Undecided recordings were processed on the laptop, not on GitHub: the timelines hold voice centres and scoring needs the private voice prints.
-- Checked afterwards who appealed in all 46. 5 had already been closed by order, which the filter missed because it looked only for opinions and Rule 36 judgments. 3 are not patent appeals. 6 of the remaining 38 look mis-split between the sides. The probabilities stand. See FORECAST.md.
+- Checked afterwards who appealed in all 46. 7 were already over: 5 closed by order, and 2 decided under the number of a joined appeal, which an audit found. 3 are not patent appeals. 5 of the remaining 36 look mis-split between the sides. The probabilities stand. See FORECAST.md.
 - The transcripts used for that check are not published. The court says the recording is the only record.
+
+## Independent audit, 27 December 2026
+- 10 of the 254 test cases are trademark appeals. Without them the score is 0.83 and the gain over the best rival is no longer clear. See RESULT.md.
+- No wrong outcome label in 333 rulings read again.
 
 ## Prior work read
 - Venter 2017 (Seventh Circuit, 100 arguments, hand counts) shows the basic effect outside the Supreme Court. Any claim to have discovered it would be wrong.

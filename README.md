@@ -10,7 +10,9 @@ If the judges let the appellee sit down early, the ruling usually stands. If the
 
 ## Result
 
-The model was fixed and published to this repository, then scored once on 254 appeals argued from January 2025 to March 2026 that it had never seen. Given one case the appellant won something in and one it lost, it ranks them correctly **82% of the time** (AUC 0.820, 95% interval [0.757, 0.879]).
+The model uses three numbers: how long the appellee's turn lasts, and how much of the talking the judges do in each side's turn. A turn includes the judges' questions.
+
+The model was fixed and committed to this repository, which was private at the time, then scored once on 254 appeals argued from January 2025 to March 2026 that it had never seen. Given one case the appellant won something in and one it lost, it ranks them correctly **82% of the time** (AUC 0.820, 95% interval [0.757, 0.879]).
 
 | Method | Score |
 |---|---|
@@ -23,8 +25,10 @@ In the fifth of cases it scored highest, the appellant won something in 30 of 50
 
 ## Limits
 
-- **A stopwatch does nearly as well.** The model's gain over timing the appellee is 0.028 [−0.012, 0.071], which could be nothing.
-- **District courts are unproven.** Over all 254 cases it beats the best method that skips telling voices apart by 0.070 [0.015, 0.130]. For the 97 from district courts alone, the gain is 0.074 [−0.019, 0.175].
+- **A stopwatch does nearly as well.** The model's gain over timing the appellee is 0.027 [−0.012, 0.071], which could be nothing.
+- **10 of the 254 are trademark appeals.** The registered filter took everything from the Patent Office, which also decides trademarks. An audit found this after the test. On the other 244 the score is 0.827 [0.762, 0.885].
+- **Its edge over the basic facts is not settled.** Over all 254 cases it beats the best method that skips telling voices apart by 0.069 [0.015, 0.130], which passed the registered mark. Without the trademark appeals the gain is 0.048 [−0.006, 0.110]. For the 97 from district courts alone it is 0.072 [−0.019, 0.175]. Both of those could be nothing.
+- **Quick rulings are the easy ones.** Among the 187 appeals still undecided ten days after argument it scores 0.775 [0.696, 0.849].
 - **It mishears who is speaking.** In 25 arguments checked against the words, 8.5% of 437 telltale phrases were on the wrong side. With several lawyers on one side it can get the whole case wrong ([LABEL_CHECK.md](LABEL_CHECK.md)).
 - **"Wins something" includes partial wins.** Any part of the ruling reversed, vacated or sent back counts.
 - **72 arguments were left out because the panel could not be read**, most of them with a visiting judge. An amendment written before any score puts them back: 0.818 [0.764, 0.867] on 322 appeals ([AMENDMENTS.md](AMENDMENTS.md)).
@@ -34,7 +38,13 @@ No litigation funder, patent counsel or insurer has been asked whether they woul
 
 ## Live forecast
 
-On 27 December 2026 the model put a dated probability on 46 appeals it took to be undecided. It is an experiment. 38 are company-against-company patent appeals, and the site shows those with who appealed (1 of them is inferred from the argument, the rest are confirmed). The other 8 stay in [research/forecast_parties.csv](research/forecast_parties.csv) with the reason: 5 had already been closed by a court order that the filter missed, and 3 are not about patents. In 6 of the 38, the pipeline probably split the two sides wrongly. No probability has been changed. See [FORECAST.md](FORECAST.md).
+On 27 December 2026 the model put a dated probability on 46 appeals it took to be undecided. It is an experiment, and no probability has been changed since. Checking the list afterwards sorted it into three groups:
+
+- **31 are on the site**, each with who appealed.
+- **5 are set aside on the site**, because the pipeline probably mixed up the two sides.
+- **10 are left out.** 7 were already over when the forecast was made (5 closed by a court order, 2 decided under the number of a joined appeal), and 3 are not about patents.
+
+Every row and its reason is in [research/forecast_parties.csv](research/forecast_parties.csv). See [FORECAST.md](FORECAST.md).
 
 ## Use
 
@@ -52,7 +62,7 @@ python -m benchtell outcomes
 python sitegen/build.py
 ```
 
-The first command reads the court's public list of rulings and writes `results/forecast_outcomes.csv`. It never touches a probability. If it cannot read a ruling it says `read by hand`; correct the row, put `yes` in `by_hand`, and later runs will leave it alone.
+The first command reads the court's public list of rulings and writes `results/forecast_outcomes.csv`. It never touches a probability. It also opens rulings on related cases, because the court files one ruling on joined appeals under a single number. If it cannot read a ruling it says `read by hand`; correct the row, put `yes` in `by_hand`, and later runs will leave it alone.
 
 To see the site, run `python -m http.server -d site` and open http://localhost:8000.
 

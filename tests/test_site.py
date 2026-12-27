@@ -15,7 +15,7 @@ def test_closing_orders():
 
 
 def case(n, p):
-    return dict(appeal=n, argued="2026-10-05", p_appellant_wins_something=p)
+    return dict(appeal=n, case=f"Party {n.replace('-', '')} Inc. v. Other LLC", argued="2026-10-05", p_appellant_wins_something=p)
 
 
 def test_fill_keeps_probabilities_and_hand_edits(monkeypatch):
@@ -29,6 +29,18 @@ def test_fill_keeps_probabilities_and_hand_edits(monkeypatch):
     assert [r["status"] for r in rows] == ["ruled", "closed by order", "closed before the forecast", "waiting", "ruled"]
     assert rows[0]["appellant_won_something"] == 0 and rows[4] is hand
     assert all(f["p_appellant_wins_something"] == "0.5" for f in forecast)
+
+
+def test_ruling_filed_under_a_joined_appeal(monkeypatch):
+    monkeypatch.setattr(outcomes.rulings, "disposition", lambda t: "AFFIRMED")
+    heads = {"lead.pdf": "MICRON v. BESANG 2025-1320 --- INTEL v. BESANG 2025 -\n1377", "cites.pdf": "See Intel v. BeSang, No. 25-1377 (Fed. Cir. 2026)"}
+    row = lambda day, n, path: [day, n, "PTO", "OPINION", "<a>MICRON TECHNOLOGY, INC. v. BESANG INC. [OPINION]</a>", "", path]
+    f = [dict(appeal="25-1377", case="Intel Corporation v. BeSang Inc.", argued="2026-10-06", p_appellant_wins_something="0.2")]
+    go = lambda *docs, made: outcomes.fill(f, list(docs), made, lambda p: (heads[p], heads[p]))[0]["status"]
+    lead = row("10/30/2026", "25-1320", "lead.pdf")
+    assert go(lead, made=dt.date(2026, 12, 27)) == "ruled before the forecast"
+    assert go(lead, made=dt.date(2026, 10, 10)) == "ruled"
+    assert go(row("10/30/2026", "25-1320", "cites.pdf"), made=dt.date(2026, 10, 10)) == "waiting"
 
 
 def test_score_waits_for_four_in_five():

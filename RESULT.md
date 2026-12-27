@@ -47,4 +47,17 @@ Another 5 arguments had no origin listed. No recording appeared twice, by checks
 ## With the 72 cases put back (Amendment 1)
 Written down before any score was seen; see [AMENDMENTS.md](AMENDMENTS.md). On 322 cases the model scores 0.82 [0.76, 0.87], and beats the best rival by +0.06 [+0.01, +0.12]. District court: 0.81 [0.74, 0.87] on 134 cases.
 
+## Found by an audit after the test: 10 trademark appeals
+The registered filter took every appeal listed under the Patent Office, and that office also decides trademarks. 10 of the 254 cases (14 of the 333 with the visiting-judge cases, 12 of them scorable) come from the Trademark Trial and Appeal Board. 17 of the 344 fitting cases do too. This check was not registered.
+
+| | n | Model | Best rival | Gain over best rival | Appellee's minutes alone |
+|---|---|---|---|---|---|
+| As registered | 254 | 0.82 [0.76, 0.88] | 0.75 | +0.07 [+0.02, +0.13] | 0.79 |
+| Without trademark appeals | 244 | 0.83 [0.76, 0.89] | 0.78 | +0.05 [-0.01, +0.11] | 0.81 |
+| The same, with visiting judges | 310 | 0.83 [0.77, 0.88] | 0.78 | +0.05 [0.00, +0.10] | 0.81 |
+
+**The score holds. The gain over the best rival does not clearly hold:** without the trademark appeals its interval includes zero. The registered marks still decide pass or fail, but this is the more cautious reading. Files: `research/trademark.py`, `results/without_trademarks.json`.
+
+The same audit read all 333 rulings again with separate code and found no wrong label, and rebuilt the turns from the saved timelines with a different method (score 0.82).
+
 Files: `results/sealed_test.json`, `results/sealed_cases.csv`, and the `_plus_visiting` versions.

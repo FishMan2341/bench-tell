@@ -28,7 +28,7 @@ WHO = {
     "26-1828": ("9878866 Canada Inc.", "Intake Breathing Technology, LLC", D, CAL, "first lawyer attacks a preliminary injunction; second defends it for Intake"),
     "25-1638": ("Meta Platforms, Inc.", "AlmondNet, Inc.", P, "order", "caption of the court's order"),
     "24-2194": ("HEC", "Novartis Pharmaceuticals Corporation", D, CAL, "first lawyer speaks for HEC, a defendant alongside Accord; second for Novartis"),
-    "25-1482": ("Luxer Corp.", "Package Concierge, Inc.", D, "recording", "inferred, never stated: first lawyer relies on the other side's admission that Luxer had settled"),
+    "25-1482": ("Luxer Corp.", "Package Concierge, Inc.", D, "order", "caption of the court's order in the joined appeal 25-1481, 11 April 2025"),
     "25-1037": ("Zhuhai CosMx Battery Co., Ltd.", "Ningde Amperex Technology Ltd.", D, "order", "caption of the court's order"),
     "25-1883": ("Iconic Mars Corporation", "Kaotica IP Corp.", D, "recording", "first lawyer: 'I, counsel for Iconic'; second speaks for Kaotica"),
     "25-1936": ("Micron Technology Texas, LLC", "Netlist, Inc.", D, "order", "caption of the court's order"),
@@ -65,10 +65,13 @@ OUT = {
     "25-1037": "already closed: dismissed by agreement on 9 June 2026; both sides had appealed",
     "25-1936": "already closed: dismissed by agreement on 10 November 2026",
     "24-2330": "already closed: sent back to the Patent Office at the office's request on 25 June 2026",
+    "23-2298": "already closed: ruled on 3 December 2026 in the joined appeal 23-2158, affirmed in part and dismissed in part",
+    "25-1377": "already closed: affirmed on 30 October 2026 in the joined appeal 25-1320",
     "25-1645": "a trademark appeal, not a patent one",
     "25-2052": "a trademark appeal, not a patent one",
     "25-1713": "about legal fees in a trade-secret case, not a patent",
 }
+APART = "sides probably split wrongly, so the number is unreliable; listed apart from the main table"
 # Second at which the appellee's side starts, read from full transcripts of the six arguments where the change looked wrong
 REAL_CHANGE = {"25-1355": 902, "25-1875": 827, "26-1581": 1948, "25-1840": 851, "25-1659": 639, "23-2298": 1191}
 
@@ -81,4 +84,4 @@ with open("research/forecast_parties.csv", "w", newline="", encoding="utf8") as 
     for r in rows:
         n = r["appeal"]
         p = F.podium(dict(np.load(f"work/timelines/{n}_{r['argued']}.npz")), prints)
-        w.writerow([n, "no" if n in OUT else "yes", OUT.get(n, ""), *WHO[n], len({x for x in p["names"] if x}), change[n], REAL_CHANGE.get(n, "")])
+        w.writerow([n, "no" if n in OUT else "apart" if n in REAL_CHANGE else "yes", OUT.get(n, APART if n in REAL_CHANGE else ""), *WHO[n], len({x for x in p["names"] if x}), change[n], REAL_CHANGE.get(n, "")])

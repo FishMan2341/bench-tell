@@ -68,8 +68,11 @@ def sheet(c):
 
 def values():
     T, V = load("results/sealed_test.json"), load("results/sealed_test_plus_visiting.json")
+    X = load("results/without_trademarks.json")
+    X, XV = X["registered"], X["plus_visiting"]
     L, FJ = load("results/label_check.json"), load("results/forecast_2026-12-27.json")
     A, G = T["all"]["auc"], T["all"]["model_minus"]
+    gap = lambda block, k: f3(block["auc"]["model"][0] - block["auc"][k][0])  # plain difference, so it agrees with the two scores beside it
     who = {r["appeal"]: r for r in rows("research/forecast_parties.csv")}
     done = {r["appeal"]: r for r in rows("results/forecast_outcomes.csv")}
     F = rows("results/forecast_2026-12-27.csv")
@@ -90,25 +93,24 @@ def values():
                    f'<td class="num"><b>{f3(A[k][0])}</b></td><td class="num sub">{f3(A[k][1])} to {f3(A[k][2])}</td></tr>\n')
 
     shown = [r for r in F if who[r["appeal"]]["shown"] == "yes"]
-    split = [w for w in who.values() if w["shown"] == "yes" and w["change_of_sides_words_s"]]
-    few = [w for w in who.values() if w["shown"] == "yes" and int(w["judges_recognised"]) < 3]
-    table = ""
-    for i, r in enumerate(shown):
+    apart = [r for r in F if who[r["appeal"]]["shown"] == "apart"]
+
+    def line(r, extra=False):
         w, o, p = who[r["appeal"]], done[r["appeal"]], float(r["p_appellant_wins_something"])
         notes = []
         if w["change_of_sides_words_s"]:
             late = (int(w["change_of_sides_words_s"]) - int(w["change_of_sides_pipeline_s"])) / 60
-            notes.append(f"Sides likely split wrongly: the appellee's side started {late:.0f} minutes later than counted.")
+            notes.append(f"The appellee's side started {late:.0f} minutes later than the model counted.")
         if int(w["judges_recognised"]) < 3:
             notes.append(f"Only {w['judges_recognised']} of 3 judges recognised.")
-        if w["heard_or_read"].startswith("inferred"):
-            notes.append("Who appealed is inferred from the argument, not stated.")
         out = "Not ruled yet" if o["status"] == "waiting" else esc(f"{(o['disposition'] or o['status']).capitalize()}, {day(o['date'])}")
         d = dt.date.fromisoformat(r["argued"])
-        table += (f'<tr{" class=more" if i >= 12 else ""} data-p="{p}" data-d="{r["argued"]}" data-n="{esc(w["appellant"].lower())}">'
-                  f'<th scope="row"><b>{esc(w["appellant"])}</b> <span>against {esc(w["appellee"])}</span>' + (f'<small>{" ".join(notes)}</small>' if notes else "") + "</th>"
-                  f'<td class="arg"><a href="{COURT}/oral-arguments/{r["appeal"]}_{d:%m%d%Y}.mp3" aria-label="{d.day} {d:%b}, recording of {r["appeal"]}">{d.day} {d:%b}</a> <span>{r["appeal"]}</span></td><td class="from">{w["came_from"].capitalize()}</td>'
-                  f'<td class="ch"><b>{pct(p)}</b><i aria-hidden="true"><i style="width:{100 * p:.1f}%"></i></i></td><td class="out">{out}</td></tr>\n')
+        return (f'<tr{" class=more" if extra else ""} data-p="{p}" data-d="{r["argued"]}" data-n="{esc(w["appellant"].lower())}">'
+                f'<th scope="row"><b>{esc(w["appellant"])}</b> <span>against {esc(w["appellee"])}</span>' + (f'<small>{" ".join(notes)}</small>' if notes else "") + "</th>"
+                f'<td class="arg"><a href="{COURT}/oral-arguments/{r["appeal"]}_{d:%m%d%Y}.mp3" aria-label="{d.day} {d:%b}, recording of {r["appeal"]}">{d.day} {d:%b}</a> <span>{r["appeal"]}</span></td><td class="from">{w["came_from"][0].upper() + w["came_from"][1:]}</td>'
+                f'<td class="ch"><b>{pct(p)}</b><i aria-hidden="true"><i style="width:{100 * p:.1f}%"></i></i></td><td class="out">{out}</td></tr>\n')
+    table = "".join(line(r, i >= 12) for i, r in enumerate(shown))
+    table_apart = "".join(line(r) for r in apart)
 
     info, cases = load("sitegen/replay_cases.json"), load("results/replays.json")
     for c in cases:
@@ -124,14 +126,18 @@ def values():
     phrases = sum(b["n"] for b in both)
     wrong = sum(b["n"] * b["error"] for b in both) / phrases
     closed = [w for w in who.values() if w["why_not_shown"].startswith("already closed")]
+    joined = [w for w in closed if "joined appeal" in w["why_not_shown"]]
+    hidden = len(F) - len(shown) - len(apart)
+    out_of_test = T["counts"]
     v = dict(
         n=T["all"]["n"], wins=T["all"]["appellant_wins"], base=pct(base), base_raw=f"{base:.4f}",
         auc=f3(A["model"][0]), auc_ci=span(A["model"]), auc_pct=pct(A["model"][0]), auc_lo=pct(A["model"][1]), auc_hi=pct(A["model"][2]),
-        watch=f3(A["minB"][0]), watch_gain=f3(G["minB"][0]), watch_ci=span(G["minB"]), rival=f3(A["combined"][0]), rival_pct=pct(A["combined"][0]), rival_gain=f3(G["combined"][0]), rival_ci=span(G["combined"]),
-        dc_n=T["district_court"]["n"], dc_gain=f3(T["district_court"]["model_minus"]["combined"][0]), dc_ci=span(T["district_court"]["model_minus"]["combined"]),
+        watch=f3(A["minB"][0]), watch_gain=gap(T["all"], "minB"), watch_ci=span(G["minB"]), rival=f3(A["combined"][0]), rival_pct=pct(A["combined"][0]), rival_gain=gap(T["all"], "combined"), rival_ci=span(G["combined"]),
+        dc_n=T["district_court"]["n"], dc_gain=gap(T["district_court"], "combined"), dc_ci=span(T["district_court"]["model_minus"]["combined"]),
         late_n=late["n"], late_auc=f3(late["auc"]["model"][0]), late_ci=span(late["auc"]["model"]), median_days=f"{statistics.median(ruled):.0f}",
-        fifths=fifths, rivals=rivals, forecast=table, shown=len(shown), listed=len(F), hidden=len(F) - len(shown), rest=len(shown) - 12, closed=len(closed), offtopic=len(F) - len(shown) - len(closed),
-        inferred=sum(w["heard_or_read"].startswith("inferred") for w in who.values() if w["shown"] == "yes"), first_p=pct(first["p"]), first_says=first["says"], split=len(split), few=len(few), made=day(FJ["made_utc"][:10]), decided=sum(done[r["appeal"]]["status"] == "ruled" for r in shown),
+        fifths=fifths, rivals=rivals, forecast=table, shown=len(shown), listed=len(F), apart=len(apart), alive=len(shown) + len(apart), forecast_apart=table_apart, hidden=hidden, rest=len(shown) - 12, closed=len(closed), closed_order=len(closed) - len(joined), closed_joined=len(joined), offtopic=hidden - len(closed),
+        tm=X["trademark"], pat_n=X["n"], pat_auc=f3(X["auc"]["model"][0]), pat_ci=span(X["auc"]["model"]), pat_gain=f3(X["model_minus"]["combined"][0]), pat_gain_ci=span(X["model_minus"]["combined"]), pat_rival=f3(X["auc"]["combined"][0]),
+        cross=out_of_test["cross-appeal"], dismissed=out_of_test["dismissed"], first_p=pct(first["p"]), first_says=first["says"], made=day(FJ["made_utc"][:10]), decided=sum(done[r["appeal"]]["status"] == "ruled" for r in shown),
         phrases=phrases, wrong=f"{100 * wrong:.1f}%", checked=len(L["handovers"]), visiting=T["counts"]["panel unreadable"], v_n=V["all"]["n"], v_auc=f3(V["all"]["auc"]["model"][0]), v_ci=span(V["all"]["auc"]["model"]),
         low=pct(T["fifths"][0]["happened"]), high=pct(T["fifths"][4]["happened"]), low_k=T["fifths"][0]["wins"], low_n=T["fifths"][0]["n"], high_k=T["fifths"][4]["wins"], high_n=T["fifths"][4]["n"],
         judge_path=d1[1], appellant_path=d1[2], appellee_path=d1[3], first_from=esc(first["from"]),

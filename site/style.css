@@ -137,7 +137,7 @@ tbody tr:hover>*{background:#f5f7f6}
 .sort button{border:0;background:none;padding:10px 0;min-height:44px;font-size:15px;color:var(--ink2)}
 .sort button:hover{color:var(--ink);background:none;box-shadow:inset 0 -2px 0 var(--rule)}
 .sort button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
-.fc{background:var(--sheet);margin-top:8px}
+.fc{position:relative;background:var(--sheet);margin-top:8px}
 .fc th,.fc td{text-align:left;font-weight:400;padding:11px 16px;border-top:1px solid var(--rule);vertical-align:top;font-size:16px}
 .fc thead th{font-size:14px;color:var(--ink2);border:0;vertical-align:bottom}
 .fc tbody th span{color:var(--ink2)}
@@ -153,6 +153,7 @@ tbody tr:hover>*{background:#f5f7f6}
 .out{color:var(--ink2);white-space:nowrap}
 .js .fc:not(.all) .more{display:none}
 #more{margin-top:14px}
+.apart{margin-top:22px}.apart summary{cursor:pointer;padding:11px 0;font-weight:600;min-height:44px}.apart>p{max-width:46em}
 .foot{margin-top:18px;max-width:58em}
 
 .who>p{max-width:40em}

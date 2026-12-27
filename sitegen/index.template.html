@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bench Tell: guess a patent ruling from who does the talking</title>
-<meta name="description" content="Real patent appeals with the words taken out. Watch how long the judges keep the winning side standing, then guess the ruling. Tested on {{n}} appeals the model had never seen.">
+<meta name="description" content="Real patent appeals with the words taken out. See how long the judges keep the side that won before on its feet, then guess the ruling. Tested on {{n}} appeals the model had never seen.">
 <meta name="theme-color" content="#eceeed">
 <link rel="canonical" href="https://fishman2341.github.io/bench-tell/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -92,9 +92,10 @@
 <div class="head">
 <h2 id="h-test">Tested on {{n}} unseen appeals</h2>
 <div>
-<p>The model and its pass marks were fixed in writing first. Only then were the recordings opened: the patent arguments from January 2025 to March 2026 that passed the filters.</p>
+<p>The model and its pass marks were fixed in writing first. Only then were the recordings opened: the arguments from January 2025 to March 2026 that passed the filters.</p>
+<p>The model uses three numbers: how long the appellee's turn lasts, and how much of the talking the judges do in each side's turn. A turn includes the judges' questions.</p>
 <p class="big">Given one case the appellant won something in and one it lost, the model ranks them correctly {{auc_pct}} of the time.</p>
-<p class="small">AUC {{auc}}, 95% interval {{auc_ci}}. A coin would get 0.5. A ruling that stands is "affirmed". The appellant "wins something" if any part of it is reversed, vacated or sent back, which happened in {{wins}} of the {{n}}.</p>
+<p class="small">AUC {{auc}}, 95% interval {{auc_ci}}. A coin would get 0.5. A ruling that stands is "affirmed". The appellant "wins something" if any part of it is reversed, vacated or sent back, which happened in {{wins}} of the {{n}}. We found afterwards that {{tm}} of the {{n}} were about trademarks. On the other {{pat_n}} the score is {{pat_auc}} {{pat_ci}}.</p>
 </div>
 </div>
 
@@ -113,7 +114,7 @@
 <thead><tr><th scope="col">Method</th><th scope="col" class="pl"><span class="vh">Chart, 0.5 to 1</span><span class="axis" aria-hidden="true"><i>0.5 coin</i><i>0.75</i><i>1.0</i></span></th><th scope="col">Score</th><th scope="col">95% interval</th></tr></thead>
 <tbody>
 {{rivals}}</tbody></table></div>
-<p class="after">A stopwatch on the appellee alone scores {{watch}}. The model's other two numbers add {{watch_gain}} {{watch_ci}}, which could be nothing. That stopwatch still needs the voices told apart. Methods that skip that step reach {{rival}} at best.</p>
+<p class="after">A stopwatch on the appellee alone scores {{watch}}. The model's other two numbers add {{watch_gain}} {{watch_ci}}, which could be nothing. That stopwatch still needs the voices told apart. Methods that skip that step reach {{rival}} at best, or {{pat_rival}} once the trademark appeals are taken out.</p>
 </figure>
 </div>
 </div></section>
@@ -122,8 +123,9 @@
 <div class="head">
 <h2 id="h-f">{{shown}} appeals forecast before the ruling</h2>
 <div>
-<p>An experiment, dated {{made}}. Each number is the chance that the company that appealed gets any part of the ruling changed. The model reads the timing only and knows nothing about the merits. None will be edited, and the outcomes fill in as the court rules.</p>
-<p class="small">A machine transcribed every recording, and AI agents read the transcripts to confirm who appealed, checking the court's calendar and orders where they exist. That check also found {{split}} arguments where the model probably took a lawyer for one side as the other. Their numbers stand as made, and the rows say so.</p>
+<p>An experiment, dated {{made}}. Each number is the chance that the company that appealed gets any part of the ruling changed. It comes from the timing and from how long the court has taken so far, since quick rulings are mostly affirmances. The model knows nothing about the merits.</p>
+<p>No number will be edited. Outcomes are added when the court rules.</p>
+<p class="small">To see who appealed, a machine transcribed the start of each argument and the change of sides, and AI agents checked that against the court's calendar and orders where they exist.</p>
 </div>
 </div>
 <div class="sort" role="group" aria-label="Sort the forecasts"><span>Sort by</span><button type="button" data-s="p" aria-pressed="true">Chance</button><button type="button" data-s="d" aria-pressed="false">Longest wait</button><button type="button" data-s="n" aria-pressed="false">Name</button></div>
@@ -132,7 +134,15 @@
 <tbody>
 {{forecast}}</tbody></table>
 <button type="button" id="more" hidden>Show the other {{rest}}</button>
-<p class="small foot">The full file holds {{listed}} appeals. {{hidden}} are not shown: {{closed}} had already been closed by a court order when the forecast was made, which our filter missed, and {{offtopic}} turned out not to be about patents. <a href="{{repo}}/blob/main/research/forecast_parties.csv">Every row, with the reason</a>.</p>
+<details class="apart">
+<summary>{{apart}} more, set aside because the model probably mixed up the sides</summary>
+<p class="small">In these the transcript shows the appellee's side starting later than the model counted. The numbers stand as made. Don't rely on them.</p>
+<table class="fc" aria-label="Forecasts set aside">
+<thead><tr><th scope="col">Who appealed</th><th scope="col">Argued</th><th scope="col">Appeal from</th><th scope="col">Chance the appellant wins something</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+{{forecast_apart}}</tbody></table>
+</details>
+<p class="small foot">The original file holds {{listed}} appeals. The other {{hidden}} are left out here. In {{closed}} the case was already over when the forecast was made, which our filter missed: {{closed_order}} were closed by a court order and {{closed_joined}} decided under the number of a joined appeal. They don't count as forecasts. The last {{offtopic}} are not about patents. <a href="{{repo}}/blob/main/research/forecast_parties.csv">Every row, with the reason</a>.</p>
 </div></section>
 
 <section id="who" class="band white" aria-labelledby="h-w"><div class="wrap head">
@@ -153,16 +163,16 @@
 <h2 id="h-l">The limits, under cross-examination</h2>
 <ol class="qa">
 <li><p class="qq">Does it beat a plain stopwatch?</p><p>Not provably. Timing the appellee's turn gets {{watch}} against the model's {{auc}}, and the gap of {{watch_gain}} could be zero {{watch_ci}}.</p></li>
-<li><p class="qq">Does it beat the basic facts?</p><p>Over all {{n}}, yes. It gains {{rival_gain}} {{rival_ci}} on the best method that skips telling voices apart. For the {{dc_n}} appeals from district courts taken alone, the gain is not significant {{dc_ci}}.</p></li>
-<li><p class="qq">Does it know who is talking?</p><p>Mostly. In {{checked}} arguments checked against the words, {{wrong}} of {{phrases}} telltale phrases were on the wrong side. If several lawyers argue for one side, it can take the second for the opponent and get the whole case wrong.</p></li>
+<li><p class="qq">Does it beat the basic facts?</p><p>On the test as registered, yes. Over all {{n}} it gains {{rival_gain}} {{rival_ci}} on the best method that skips telling voices apart. But that leans on the {{tm}} trademark appeals. Without them the gain is {{pat_gain}} {{pat_gain_ci}}, which could be zero. For the {{dc_n}} from district courts alone it is {{dc_gain}} {{dc_ci}}, which could be zero too.</p></li>
+<li><p class="qq">Does it know who is talking?</p><p>Mostly. In {{checked}} arguments checked against the words, {{wrong}} of {{phrases}} telltale phrases were on the wrong side. If several lawyers argue for one side, it can take the second for the opponent and get the whole case wrong. That probably happened in {{apart}} of the {{alive}} live forecasts.</p></li>
 <li><p class="qq">What counts as a win?</p><p>Any change to the ruling, however small. A company can "win something" here and still owe most of the money.</p></li>
-<li><p class="qq">Which cases were left out?</p><p>The largest group was {{visiting}} arguments, most with a visiting judge, that our reader could not handle. Before any score was seen, we wrote down that we would also report the result with them back in. On {{v_n}} appeals it is {{v_auc}} {{v_ci}}.</p></li>
+<li><p class="qq">Which cases were left out?</p><p>The largest group was {{visiting}} arguments, most with a visiting judge, that our reader could not handle. Before any score was seen, we wrote down that we would also report the result with them back in. On {{v_n}} appeals it is {{v_auc}} {{v_ci}}. The rules also removed {{cross}} cases where both sides appealed and {{dismissed}} that were dismissed.</p></li>
 <li><p class="qq">Is the idea new?</p><p>No. In 2017 <a href="https://scholarship.law.nd.edu/law_faculty_scholarship/1331/">Christine Venter</a> counted questions by hand in 100 Seventh Circuit arguments, and the side asked more usually lost. Studies of the Supreme Court go back further. We found no earlier version that works at this court from sound alone, with no transcript, tested on arguments it had not heard.</p></li>
 </ol>
 </div></section>
 </main>
 <footer class="band dark"><div class="wrap">
-<p>AI agents did the research and coding. <a href="{{repo}}">Code, data and every failed attempt</a>.</p>
+<p>AI agents did the research and coding. <a href="{{repo}}">Code, data and a log of what we tried</a>.</p>
 <p>Recordings and rulings: <a href="{{court}}/home/oral-argument/listen-to-oral-arguments/">US Court of Appeals for the Federal Circuit</a>, which has no part in this. Set in Courier Prime and Public Sans. No trackers.</p>
 </div></footer>
 <script type="application/json" id="data">{{cases}}</script>

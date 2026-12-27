@@ -6,12 +6,14 @@ The model expects the appellant to win something in about 15 of the 46. It puts 
 `p_appellant_wins_something` is the forecast to judge. It allows for how long the court has already taken. `p_on_argument_day` is the frozen model alone.
 
 ## Correction, later on 27 December 2026
-Each argument was transcribed by machine and read to see who appealed, and the court's calendar and orders were checked where they exist. No probability was changed. Row by row: `research/forecast_parties.csv`.
+The opening and the change of sides of each argument were transcribed by machine and read to see who appealed, and the court's calendar and orders were checked where they exist. An independent audit then searched the court's rulings since April for the 46 appeal numbers. No probability was changed. Row by row: `research/forecast_parties.csv`.
 
-- **5 of the 46 were already closed by a court order when the forecast was made.** The pipeline looked only for opinions and Rule 36 judgments. They are 24-2203, 24-2281, 24-2330, 25-1037 and 25-1936. They drop out of the scoring.
+- **7 of the 46 were already over when the forecast was made.** They are not forecasts, and they drop out of the scoring.
+  - 5 had been closed by a court order: 24-2203, 24-2281, 24-2330, 25-1037 and 25-1936. The pipeline looked only for opinions and Rule 36 judgments.
+  - 2 had been decided in an opinion filed under the number of a joined appeal. 25-1377 (Intel v. BeSang) was affirmed on 30 October 2026 under 25-1320. 23-2298 (VLSI v. Patent Quality Assurance) was affirmed in part and dismissed in part on 3 December 2026 under 23-2158. The pipeline looked only under each appeal's own number. `benchtell outcomes` now checks joined appeals too.
 - **3 are not about patents:** 25-1645 and 25-2052 are trademark appeals, and 25-1713 is about legal fees in a trade-secret case. The registered rule still counts them, so they stay in the scoring, but the site does not show them.
-- **38 remain.** Who appealed is confirmed for 37 from the recording, the calendar or an order. For 25-1482 it is only inferred from what the lawyers argue, and the site says so.
-- **6 of the 38 were probably split wrongly between the two sides:** 25-1355, 25-1875, 26-1581, 25-1840, 25-1659 and 23-2298. The site marks them.
+- **36 remain.** Who appealed is confirmed for all of them from the recording, the calendar or an order.
+- **5 of the 36 were probably split wrongly between the two sides:** 25-1355, 25-1875, 26-1581, 25-1840 and 25-1659. The site lists them apart from the other 31. They stay in the scoring.
 
 To fill in rulings as they arrive, run `python -m benchtell outcomes` and then `python sitegen/build.py`. Outcomes go to `results/forecast_outcomes.csv`.
 
