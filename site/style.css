@@ -189,11 +189,11 @@ body{font-size:16px}
 .say p{margin-top:8px;line-height:1.42}
 .key{margin-top:10px;font-size:14px}.key li{margin-top:3px}
 .desk{display:flex;flex-direction:column}.cases{order:9;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:6px 0 0}.cases button{text-align:left;font-size:14px}
-.sheet{--h:334px;grid-template-columns:1fr 84px;margin-inline:-16px;padding-block:10px}
+.sheet{--h:334px;grid-template-columns:1fr 100px;margin-inline:-16px;padding-block:10px}
 .lines{margin-left:44px}.lines::before{left:-10px;top:-10px;bottom:-10px}
 .nums span{right:calc(100% + 15px);font-size:12px;transform:translateY(-2px)}
 .turns div{font-size:13px;left:6px;padding-left:6px;right:2px;line-height:1.2}
-.limit{right:-84px}.limit span{width:70px;right:0;font-size:12px}
+.limit{right:-100px}.limit span{width:86px;right:0;font-size:12px}
 .transport{flex-wrap:wrap}.transport button{flex:1}.scrub{order:3;flex:1 0 60%}#time{order:4}
 .clock,.dial{padding:10px;min-height:128px}.digits{font-size:46px}
 .band{padding:60px 0}
