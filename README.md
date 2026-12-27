@@ -8,7 +8,7 @@ This tool listens to argument recordings from the US Court of Appeals for the Fe
 - [RESULT.md](RESULT.md): every number, including the weak ones. Timing the appellee's turn alone gets 79%, and the model does not clearly beat that.
 - [PREREG.md](PREREG.md): the test as written before the data was opened. [AMENDMENTS.md](AMENDMENTS.md): one addition, made before any score.
 - [LABEL_CHECK.md](LABEL_CHECK.md): how often it mistakes who is speaking.
-- `results/forecast_*.csv`: dated forecasts for company-against-company patent appeals that were argued but not decided.
+- [FORECAST.md](FORECAST.md): dated forecasts for 46 company-against-company appeals, mostly patent, that were argued but not decided on 27 December 2026.
 - [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md): everything tried, including what failed.
 
 ## What is new, and what is not

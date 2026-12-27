@@ -1,0 +1,47 @@
+appeal,case,argued,origin,days_waiting,judge_share_appellant,judge_share_appellee,appellee_minutes,p_on_argument_day,p_appellant_wins_something
+25-1570,"Ravgen, Inc. v. Laboratory Corporation of America Holdings",2026-12-15,DCT or PTO,12,0.249,0.314,38.6,0.866,0.926
+25-2000,"Cellulose Material Solutions, LLC v. SC Marketing Group, Inc.",2026-12-08,DCT or PTO,19,0.41,0.507,20.4,0.712,0.819
+25-1490,"Evolve BioSystems, Inc. v. Abbott Laboratories",2026-10-08,DCT or PTO,80,0.355,0.344,22.0,0.518,0.666
+25-1509,"Guntert & Zimmerman Const. Div., Inc. v. GOMACO Corporation",2026-11-09,DCT or PTO,48,0.405,0.382,19.4,0.491,0.615
+25-1982,"Enovsys LLC v. Uber Technologies, Inc.",2026-11-02,DCT or PTO,55,0.079,0.371,14.9,0.471,0.596
+25-1525,"VL Collective IP, LLC v. Netflix, Inc.",2026-11-09,DCT or PTO,48,0.344,0.376,17.7,0.457,0.583
+25-1355,"Heron Therapeutics, Inc. v. Fresenius Kabi USA, LLC",2026-11-03,DCT or PTO,54,0.158,0.207,25.3,0.454,0.581
+24-2281,"Micron Technology, Inc. v. Netlist, Inc.",2026-06-05,DCT,205,0.424,0.397,15.9,0.413,0.568
+25-1713,"Applied Predictive Technologies, Inc. v. MarketDial, Inc.",2026-10-08,DCT or PTO,80,0.308,0.348,16.5,0.391,0.546
+25-1654,"J&M Manufacturing Co., Inc. v. Kinze Manufacturing, Inc.",2026-10-05,DCT,83,0.324,0.355,15.3,0.366,0.52
+25-1319,"Orckit Corp. v. Cisco Systems, Inc.",2026-11-02,DCT or PTO,55,0.323,0.343,16.6,0.382,0.51
+26-1581,"Arbutus Biopharma Corporation v. Moderna, Inc.",2026-11-05,DCT or PTO,52,0.292,0.132,28.9,0.379,0.507
+25-1875,Acadia Pharmaceuticals Inc. v. Aurobindo Pharma Ltd.,2026-11-09,DCT or PTO,48,0.119,0.13,25.4,0.348,0.476
+26-1828,"9878866 Canada Inc. v. Intake Breathing Technology, LLC",2026-12-07,DCT or PTO,20,0.323,0.287,17.7,0.324,0.445
+25-1638,"Meta Platforms, Inc. v. AlmondNet, Inc.",2026-10-07,PTO,81,0.391,0.232,19.6,0.27,0.412
+24-2194,"Novartis Pharmaceuticals Corporation v. Accord Healthcare, Inc.",2026-12-08,DCT or PTO,19,0.447,0.226,20.4,0.262,0.368
+25-1482,"Luxer Corp. v. Package Concierge, Inc.",2026-10-05,DCT or PTO,83,0.48,0.346,11.6,0.223,0.354
+25-1037,"Ningde Amperex Technology Ltd. v. Zhuhai CosMx Battery Co., Ltd.",2026-05-06,DCT,235,0.434,0.245,15.5,0.193,0.314
+25-1883,Kaotica IP Corp. v. Iconic Mars Corporation,2026-11-09,DCT or PTO,48,0.438,0.256,15.4,0.203,0.31
+25-1936,"Netlist, Inc. v. Micron Technology Texas, LLC",2026-09-09,DCT,109,0.184,0.14,17.5,0.176,0.291
+24-1894,"Natera, Inc. v. CareDx, Inc.",2026-11-09,DCT or PTO,48,0.293,0.157,18.2,0.182,0.283
+25-1645,"Aesthetics Biomedical, Inc. v. Sung Hwan E&B Co. Ltd.",2026-11-06,DCT or PTO,51,0.37,0.246,13.7,0.179,0.279
+25-1435,Sony Interactive Entertainment LLC v. Quantum Imaging LLC,2026-12-07,DCT or PTO,20,0.238,0.185,15.5,0.178,0.257
+26-2028,"Advanced Accelerator Applications USA, Inc. v. Curium US LLC",2026-12-14,DCT or PTO,13,0.256,0.191,15.5,0.178,0.257
+26-1960,"Advanced Accelerator Applications USA, Inc. v. Lantheus Medical Imaging, Inc.",2026-12-14,DCT or PTO,13,0.32,0.172,17.2,0.175,0.252
+25-1659,"Optoma Technology, Inc. v. Maxell, Ltd.",2026-07-07,DCT or PTO,173,0.347,0.199,14.0,0.146,0.248
+25-1756,"ModernaTX, Inc. v. BioNTech SE",2026-12-09,DCT or PTO,18,0.489,0.254,14.2,0.169,0.245
+25-2070,"Palmetto State Armory, LLC v. Shield Arms, LLC",2026-12-07,DCT or PTO,20,0.178,0.157,15.3,0.16,0.232
+25-1377,Intel Corporation v. BeSang Inc.,2026-10-06,DCT or PTO,82,0.25,0.298,5.7,0.132,0.228
+25-1417,"SDNW Inc. v. Brycer, L.P.",2026-09-14,DCT or PTO,104,0.19,0.194,11.2,0.132,0.227
+25-1730,"Fuel Automation Station, LLC v. Permian Global Inc.",2026-10-05,DCT or PTO,83,0.566,0.261,12.1,0.131,0.226
+25-1599,"Nuhn Industries Ltd. v. Bazooka-Farmstar, LLC",2026-10-07,DCT or PTO,81,0.281,0.126,16.2,0.128,0.221
+24-2330,"Eagle View Technologies, Inc. v. Nearmap US, Inc.",2026-04-06,PTO,265,0.366,0.253,8.9,0.119,0.208
+25-1840,"Ingenus Pharmaceuticals, LLC v. Nexus Pharmaceuticals, Inc.",2026-11-05,DCT or PTO,52,0.318,0.145,15.4,0.126,0.206
+24-2203,"Netlist, Inc. v. Samsung Electronics Co., Ltd.",2026-03-06,DCT,296,0.269,0.116,15.7,0.117,0.205
+23-2298,VLSI Technology LLC v. Patent Quality Assurance LLC,2026-05-08,DCT or PTO,233,0.118,0.041,17.2,0.106,0.187
+25-1585,"Never-Search, Inc. v. Google LLC",2026-11-09,DCT or PTO,48,0.265,0.189,10.4,0.108,0.181
+25-2123,SilcoTek Corp. v. Waters Corporation,2026-12-07,DCT or PTO,20,0.264,0.177,9.6,0.093,0.135
+25-1742,"Repeat Precision, LLC v. DynaEnergetics Europe GmbH",2026-10-08,DCT or PTO,80,0.374,0.181,6.6,0.06,0.112
+25-1646,"Omni MedSci, Inc. v. Apple Inc.",2026-12-07,DCT or PTO,20,0.146,0.075,11.1,0.068,0.099
+25-2136,"Nuhn Industries Ltd. v. Bazooka-Farmstar, LLC",2026-10-07,DCT or PTO,81,0.183,0.051,10.2,0.05,0.095
+25-2018,"NJOY, LLC v. JUUL Labs, Inc.",2026-12-08,DCT or PTO,19,0.069,0.026,10.5,0.052,0.075
+25-1790,"Ouster, Inc. v. Hesai Technology Co., Ltd.",2026-12-08,DCT or PTO,19,0.453,0.145,7.7,0.048,0.069
+25-1923,"Nuhn Industries Ltd. v. Bazooka-Farmstar, LLC",2026-10-07,DCT or PTO,81,0.199,0.032,7.5,0.033,0.063
+25-2052,"Sutter Home Winery, Inc. v. Roar Spirits, LLC",2026-12-09,DCT or PTO,18,0.214,0.103,5.4,0.041,0.058
+25-1816,"Globalprivatequity.com, Inc. v. The Debt Exchange, Inc.",2026-12-09,DCT or PTO,18,0.322,0.023,7.2,0.025,0.035

@@ -1,0 +1,14 @@
+{
+ "made_utc": "2026-12-27T05:14:07+00:00",
+ "newest_ruling_seen": "12/23/2026",
+ "cases": 46,
+ "left_out": {
+  "not company against company": 37,
+  "decided": 907,
+  "not a district-court or Patent Office appeal": 2,
+  "same-named companion case decided": 3,
+  "open more than a year": 4,
+  "two sides not found": 1
+ },
+ "sha256": "c1b58391dc5bf02a11d2815654edd98908fe8fa19a7a4b12a24641b2fc91c5b6"
+}
