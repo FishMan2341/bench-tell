@@ -52,3 +52,22 @@ This idea is one of several scouted in the same round, and it follows five earli
 
 ## Correction
 The scouting report said 22-1253 was part of the en banc LKQ v. GM argument. It is an ordinary three-judge case. Only 21-2348 was en banc; it is in the fitting data and stayed there, because the model was already frozen.
+
+## The sealed test, 26 December 2026
+- Scored once after the freeze: 0.82 on 254 cases. Every mark passed. See RESULT.md.
+- Before any score, 72 cases turned out to be dropped because a visiting judge sat. The registered test stayed as written and a second result with them put back was added (AMENDMENTS.md): 0.82 on 322.
+- 132 of 386 recordings carry no checksum, so the duplicate check could not cover them. Comparing the finished timelines found no duplicates.
+- Appellee's minutes alone: 0.79. The other two numbers add little that can be proved.
+
+## Speaker labels, checked afterwards
+- 25 arguments against speech-to-text. Appellee's start more than 30 s off in 4 of 25, rebuttal off or missing in 5 of 24, telling phrases on the wrong side 8.5% of the time. See LABEL_CHECK.md.
+- Found: with several appellants, the second lawyer can be taken for the appellee. Not fixed, because the model is frozen.
+- Local transcription was too slow and starved the main run. It moved to GitHub's runners; the first two runs there failed on an audio library, the third worked.
+
+## Forecasts
+- Judges are recognised without the panel list, since undecided cases have none. On 343 earlier cases this changed nothing: same AUC (0.83), scores correlate 0.999.
+- Undecided recordings were processed on the laptop, not on GitHub: the timelines hold voice centres and scoring needs the private voice prints.
+
+## Prior work read
+- Venter 2017 (Seventh Circuit, 100 arguments, hand counts) shows the basic effect outside the Supreme Court. Any claim to have discovered it would be wrong.
+- One Arizona-hosted journal blocks automated readers and was not read.

@@ -1,0 +1,305 @@
+{
+ "handovers": [
+  {
+   "case": "20-1259_2022-04-08",
+   "period": "2021-24",
+   "appellee_words": 678.0,
+   "appellee_pipeline": 671,
+   "rebuttal_words": 1656.0,
+   "rebuttal_pipeline": 1650,
+   "note": "",
+   "p_pipeline": 0.32,
+   "p_marks": 0.323
+  },
+  {
+   "case": "20-2120_2021-10-06",
+   "period": "2021-24",
+   "appellee_words": 527.0,
+   "appellee_pipeline": 459,
+   "rebuttal_words": 1010.0,
+   "rebuttal_pipeline": 959,
+   "note": "",
+   "p_pipeline": 0.446,
+   "p_marks": 0.446
+  },
+  {
+   "case": "20-2229_2021-09-02",
+   "period": "2021-24",
+   "appellee_words": 1149.0,
+   "appellee_pipeline": 272,
+   "rebuttal_words": 1806.0,
+   "rebuttal_pipeline": null,
+   "note": "two more appellants speak before the appellee",
+   "p_pipeline": 0.674,
+   "p_marks": 0.077
+  },
+  {
+   "case": "21-1568_2021-12-06",
+   "period": "2021-24",
+   "appellee_words": 901.0,
+   "appellee_pipeline": 865,
+   "rebuttal_words": 2094.0,
+   "rebuttal_pipeline": 2078,
+   "note": "",
+   "p_pipeline": 0.276,
+   "p_marks": 0.249
+  },
+  {
+   "case": "21-2167_2022-07-06",
+   "period": "2021-24",
+   "appellee_words": 862.0,
+   "appellee_pipeline": 854,
+   "rebuttal_words": 1921.0,
+   "rebuttal_pipeline": null,
+   "note": "",
+   "p_pipeline": 0.521,
+   "p_marks": 0.512
+  },
+  {
+   "case": "21-2372_2022-07-07",
+   "period": "2021-24",
+   "appellee_words": 649.0,
+   "appellee_pipeline": 647,
+   "rebuttal_words": 1532.0,
+   "rebuttal_pipeline": 1542,
+   "note": "",
+   "p_pipeline": 0.074,
+   "p_marks": 0.072
+  },
+  {
+   "case": "22-1221_2024-02-08",
+   "period": "2021-24",
+   "appellee_words": 946.0,
+   "appellee_pipeline": 936,
+   "rebuttal_words": 1916.0,
+   "rebuttal_pipeline": 1865,
+   "note": "",
+   "p_pipeline": 0.333,
+   "p_marks": 0.326
+  },
+  {
+   "case": "22-1577_2023-11-08",
+   "period": "2021-24",
+   "appellee_words": 449.0,
+   "appellee_pipeline": 448,
+   "rebuttal_words": 1225.0,
+   "rebuttal_pipeline": 1212,
+   "note": "",
+   "p_pipeline": 0.273,
+   "p_marks": 0.277
+  },
+  {
+   "case": "22-1764_2023-06-05",
+   "period": "2021-24",
+   "appellee_words": 1037.0,
+   "appellee_pipeline": 1038,
+   "rebuttal_words": 1877.0,
+   "rebuttal_pipeline": 1857,
+   "note": "",
+   "p_pipeline": 0.118,
+   "p_marks": 0.126
+  },
+  {
+   "case": "22-2036_2024-01-09",
+   "period": "2021-24",
+   "appellee_words": 855.0,
+   "appellee_pipeline": 842,
+   "rebuttal_words": 1827.0,
+   "rebuttal_pipeline": 1828,
+   "note": "",
+   "p_pipeline": 0.31,
+   "p_marks": 0.306
+  },
+  {
+   "case": "23-1201_2024-02-09",
+   "period": "2021-24",
+   "appellee_words": 2279.0,
+   "appellee_pipeline": 2270,
+   "rebuttal_words": 3251.0,
+   "rebuttal_pipeline": 3244,
+   "note": "",
+   "p_pipeline": 0.269,
+   "p_marks": 0.263
+  },
+  {
+   "case": "23-1791_2024-09-04",
+   "period": "2021-24",
+   "appellee_words": 908.0,
+   "appellee_pipeline": 886,
+   "rebuttal_words": 1876.0,
+   "rebuttal_pipeline": 1865,
+   "note": "",
+   "p_pipeline": 0.659,
+   "p_marks": 0.641
+  },
+  {
+   "case": "23-2127_2025-07-10",
+   "period": "2025-26",
+   "appellee_words": 761.0,
+   "appellee_pipeline": 755,
+   "rebuttal_words": 1980.0,
+   "rebuttal_pipeline": 1938,
+   "note": "",
+   "p_pipeline": 0.537,
+   "p_marks": 0.57
+  },
+  {
+   "case": "23-2143_2025-02-05",
+   "period": "2025-26",
+   "appellee_words": 548.0,
+   "appellee_pipeline": 544,
+   "rebuttal_words": null,
+   "rebuttal_pipeline": null,
+   "note": "rebuttal waived",
+   "p_pipeline": 0.262,
+   "p_marks": 0.252
+  },
+  {
+   "case": "23-2198_2025-04-08",
+   "period": "2025-26",
+   "appellee_words": 908.0,
+   "appellee_pipeline": 888,
+   "rebuttal_words": 1845.0,
+   "rebuttal_pipeline": 1827,
+   "note": "",
+   "p_pipeline": 0.293,
+   "p_marks": 0.282
+  },
+  {
+   "case": "23-2348_2025-02-07",
+   "period": "2025-26",
+   "appellee_words": 841.0,
+   "appellee_pipeline": 827,
+   "rebuttal_words": 1332.0,
+   "rebuttal_pipeline": 1319,
+   "note": "",
+   "p_pipeline": 0.13,
+   "p_marks": 0.132
+  },
+  {
+   "case": "23-2402_2025-05-09",
+   "period": "2025-26",
+   "appellee_words": 868.0,
+   "appellee_pipeline": 851,
+   "rebuttal_words": 1317.0,
+   "rebuttal_pipeline": 1291,
+   "note": "",
+   "p_pipeline": 0.063,
+   "p_marks": 0.064
+  },
+  {
+   "case": "23-2424_2025-10-06",
+   "period": "2025-26",
+   "appellee_words": 731.0,
+   "appellee_pipeline": 723,
+   "rebuttal_words": 1671.0,
+   "rebuttal_pipeline": 1660,
+   "note": "",
+   "p_pipeline": 0.504,
+   "p_marks": 0.509
+  },
+  {
+   "case": "24-1035_2025-06-04",
+   "period": "2025-26",
+   "appellee_words": 790.0,
+   "appellee_pipeline": 782,
+   "rebuttal_words": 1261.0,
+   "rebuttal_pipeline": 1259,
+   "note": "",
+   "p_pipeline": 0.131,
+   "p_marks": 0.13
+  },
+  {
+   "case": "24-1446_2025-11-05",
+   "period": "2025-26",
+   "appellee_words": 785.0,
+   "appellee_pipeline": 787,
+   "rebuttal_words": 1517.0,
+   "rebuttal_pipeline": 1513,
+   "note": "",
+   "p_pipeline": 0.07,
+   "p_marks": 0.072
+  },
+  {
+   "case": "24-1551_2025-10-08",
+   "period": "2025-26",
+   "appellee_words": 1217.0,
+   "appellee_pipeline": 1183,
+   "rebuttal_words": 2290.0,
+   "rebuttal_pipeline": 2289,
+   "note": "",
+   "p_pipeline": 0.466,
+   "p_marks": 0.443
+  },
+  {
+   "case": "24-1577_2025-12-05",
+   "period": "2025-26",
+   "appellee_words": 775.0,
+   "appellee_pipeline": 773,
+   "rebuttal_words": 1302.0,
+   "rebuttal_pipeline": 1296,
+   "note": "",
+   "p_pipeline": 0.065,
+   "p_marks": 0.068
+  },
+  {
+   "case": "24-1584_2025-12-02",
+   "period": "2025-26",
+   "appellee_words": 956.0,
+   "appellee_pipeline": 942,
+   "rebuttal_words": 1869.0,
+   "rebuttal_pipeline": 1861,
+   "note": "",
+   "p_pipeline": 0.181,
+   "p_marks": 0.18
+  },
+  {
+   "case": "24-1796_2026-03-09",
+   "period": "2025-26",
+   "appellee_words": 925.0,
+   "appellee_pipeline": 902,
+   "rebuttal_words": 2463.0,
+   "rebuttal_pipeline": 2452,
+   "note": "two appellee advocates",
+   "p_pipeline": 0.797,
+   "p_marks": 0.79
+  },
+  {
+   "case": "24-2274_2025-02-07",
+   "period": "2025-26",
+   "appellee_words": 771.0,
+   "appellee_pipeline": 764,
+   "rebuttal_words": 1695.0,
+   "rebuttal_pipeline": 1685,
+   "note": "",
+   "p_pipeline": 0.343,
+   "p_marks": 0.345
+  }
+ ],
+ "phrases_by_period": {
+  "2021-24 counsel": {
+   "n": 168,
+   "error": 0.077
+  },
+  "2021-24 judge": {
+   "n": 67,
+   "error": 0.119
+  },
+  "2025-26 counsel": {
+   "n": 137,
+   "error": 0.088
+  },
+  "2025-26 judge": {
+   "n": 65,
+   "error": 0.062
+  },
+  "both counsel": {
+   "n": 305,
+   "error": 0.082
+  },
+  "both judge": {
+   "n": 132,
+   "error": 0.091
+  }
+ }
+}

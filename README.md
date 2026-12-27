@@ -3,7 +3,18 @@ You can hear who is about to lose a patent appeal without understanding a word. 
 
 This tool listens to argument recordings from the US Court of Appeals for the Federal Circuit, works out who is speaking, and scores how likely the appellant is to win something.
 
-**Status:** the test on 2025-26 arguments is described in [PREREG.md](PREREG.md). The result will be in RESULT.md, pass or fail. Everything tried is in [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md).
+**It passed its test.** The model was frozen and published to this repository, then scored once on 254 arguments from January 2025 to March 2026. Take one case the appellant won and one it lost: the model ranks them correctly 82% of the time [76%, 88%]. A rival that uses argument length, the origin of the case and the judges' records manages 75%.
+
+- [RESULT.md](RESULT.md): every number, including the weak ones. Timing the appellee's turn alone gets 79%, and the model does not clearly beat that.
+- [PREREG.md](PREREG.md): the test as written before the data was opened. [AMENDMENTS.md](AMENDMENTS.md): one addition, made before any score.
+- [LABEL_CHECK.md](LABEL_CHECK.md): how often it mistakes who is speaking.
+- `results/forecast_*.csv`: dated forecasts for company-against-company patent appeals that were argued but not decided.
+- [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md): everything tried, including what failed.
+
+## What is new, and what is not
+That judges press the side about to lose is well known. Studies of the US Supreme Court have counted questions and words (Epstein, Landes and Posner 2010; Johnson and others 2009) and measured vocal pitch (Dietrich, Enos and Sen 2019). In a federal appeals court, Christine Venter listened to 100 Seventh Circuit arguments and counted questions by hand: the side asked more questions usually lost ("The Case Against Oral Argument", 2017).
+
+What we did not find anywhere is an automatic version: speaking time measured from sound alone, no transcript, at the Federal Circuit, with the forecast tested on arguments the model had never seen.
 
 ## How it works
 1. Stream the court's public MP3. Audio stays in memory and is not saved.

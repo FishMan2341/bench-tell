@@ -46,7 +46,6 @@ for m in csv.DictReader(open("research/label_marks.csv")):
                 v = v[v < 255]
                 if len(v):
                     says.append((k, period, who, pat, bool(is_judge[v].mean() > 0.5) == (who == "judge")))
-json.dump(hand, open("results/label_handovers.json", "w"), indent=1)
 for h in hand:
     print({a: b for a, b in h.items() if b not in (None, "")})
 for which in ("appellee", "rebuttal"):
@@ -66,3 +65,4 @@ c = sorted({s[0] for s in says})
 print("by case", {k: (len(v := [s[4] for s in says if s[0] == k]), round(1 - float(np.mean(v)), 2)) for k in c})
 q = [(h["p_pipeline"], h["p_marks"]) for h in hand if "p_marks" in h]
 print("score with pipeline turns vs marked turns: correlation", round(float(np.corrcoef(np.log(np.array(q) / (1 - np.array(q))).T)[0, 1]), 3), "largest change", max(abs(a - b) for a, b in q))
+json.dump(dict(handovers=hand, phrases_by_period={k: dict(n=v[0], error=v[1]) for k, v in out.items()}), open("results/label_check.json", "w"), indent=1)
