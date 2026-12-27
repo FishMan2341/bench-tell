@@ -76,6 +76,8 @@ Every number on the site and in this file is written by `sitegen/build.py` from 
 
 The judges' voice prints are not published because they are biometric data. `benchtell/judges.py` learns them again from public recordings.
 
+`benchtell/data/rivals.json` holds the past reversal rates that the comparison methods need, by judge and by origin. They are inputs to a baseline, not a ranking of judges.
+
 | File | What it holds |
 |---|---|
 | [PREREG.md](PREREG.md) | The test, written before the data was opened |
