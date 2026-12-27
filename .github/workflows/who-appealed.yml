@@ -1,0 +1,24 @@
+name: who appealed
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -qq -y ffmpeg > /dev/null && pip install -q faster-whisper
+      - run: python research/party_listen.py ${{ matrix.share }} 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: text-${{ matrix.share }}
+          path: text
+          retention-days: 1
