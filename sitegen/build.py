@@ -61,9 +61,8 @@ def paths(case, line=60):
 def sheet(c):
     """One argument for the share picture."""
     d = paths(c)
-    long = (c["rebuttal"] - c["change"]) * c["step"] / 60
     return (f'<figure><div class="sheet"><svg viewBox="0 0 60 45" preserveAspectRatio="none"><path class="fj" d="{d[1]}"/><path class="fa" d="{d[2]}"/><path class="fe" d="{d[3]}"/></svg></div>'
-            f'<figcaption><b>{"Ruling reversed" if c["won"] else "Ruling stood"}</b>{c["appellee"]} up for {long:.0f} minutes</figcaption></figure>')
+            f'<figcaption><b>{"Ruling reversed" if c["won"] else "Ruling stood"}</b>{c["appellee"]} up for {c["checked_minutes"]} minutes</figcaption></figure>')
 
 
 def values():
@@ -141,7 +140,7 @@ def values():
         phrases=phrases, wrong=f"{100 * wrong:.1f}%", checked=len(L["handovers"]), visiting=T["counts"]["panel unreadable"], v_n=V["all"]["n"], v_auc=f3(V["all"]["auc"]["model"][0]), v_ci=span(V["all"]["auc"]["model"]),
         low=pct(T["fifths"][0]["happened"]), high=pct(T["fifths"][4]["happened"]), low_k=T["fifths"][0]["wins"], low_n=T["fifths"][0]["n"], high_k=T["fifths"][4]["wins"], high_n=T["fifths"][4]["n"],
         judge_path=d1[1], appellant_path=d1[2], appellee_path=d1[3], first_from=esc(first["from"]),
-        cases=json.dumps([{k: c[k] for k in ("appeal", "button", "appellant", "appellee", "from", "argued_text", "ruled_after_days", "says", "won", "p", "step", "change", "rebuttal", "audio", "ruling", "runs")} for c in cases], separators=(",", ":")).replace("</", "<\\/"),
+        cases=json.dumps([{k: c[k] for k in ("appeal", "button", "appellant", "appellee", "from", "argued_text", "ruled_after_days", "says", "won", "p", "step", "change", "rebuttal", "audio", "ruling", "runs", "checked_minutes") if k in c} for c in cases], separators=(",", ":")).replace("</", "<\\/"),
         sheets="".join(sheet(c) for c in sorted(cases[:2], key=lambda c: c["won"])), repo=REPO, court=COURT)
     return {k: str(x) for k, x in v.items()}
 

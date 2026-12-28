@@ -74,7 +74,7 @@ function tell(focus) {
   halt(); if (audio.src) audio.pause(); seek(c.dur);
   const g = guesses[c.appeal], ok = g === c.won, close = (c.p > .5) === !!c.won, box = $("told"), add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
   $("needle").style.transform = turn(c.p); $("dialp").textContent = `${Math.round(100 * c.p)}% chance, the model said after the whole argument`;
-  const up = mmss(c.back - c.turn);
+  const up = c.checked_minutes ? `about ${c.checked_minutes} minutes` : `${mmss(c.back - c.turn)} by the software's count`;
   const go = add("div", "", "go"), next = add("button", "Next argument", "main"), link = add("a", "Read the ruling (PDF)");
   next.type = "button"; next.onclick = () => { const i = (c.i + 1) % CASES.length; pick(i); if (!still.matches) run(0, c.dur, c.dur / 2.2); $("cases").children[i].focus({ preventScroll: true }); if (innerWidth < 961) $("cases").scrollIntoView({ block: "start" }); };
   link.href = c.ruling; go.append(next, link);
