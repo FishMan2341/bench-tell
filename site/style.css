@@ -37,6 +37,9 @@ button.main:hover{background:#363b42}
 .top nav a{padding:12px 10px;text-decoration:none;font-weight:600;font-size:16px}
 .top nav a:hover{text-decoration:underline}
 
+.intro p{border-block:1px solid var(--rule);padding:12px 0;margin:4px 0 16px}
+.intro a{font-weight:600;white-space:nowrap;display:inline-block;padding:3px 0}
+
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"say desk" "bench desk";grid-template-rows:auto 1fr;column-gap:56px;row-gap:16px;padding-block:8px 40px}
 .say{grid-area:say}.desk{grid-area:desk;min-width:0}.bench{grid-area:bench}
 .say p{margin-top:10px;max-width:34em}

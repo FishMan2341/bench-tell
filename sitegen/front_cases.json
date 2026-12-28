@@ -1,0 +1,8 @@
+{
+ "about": "Pairs for the game on the front page: one win that fell and one that stood. Winner means the side that won before the appeal. Lengths come from results/sealed_cases.csv. The winner in each case was read from the ruling, and each length was checked against a transcript (results/label_check.json; 23-2177 was checked the same way on 2026-12-28).",
+ "pairs": [
+  [{"appeal": "24-1551", "winner": "Meta"}, {"appeal": "23-2348", "winner": "Apple"}],
+  [{"appeal": "24-1577", "winner": "BASF"}, {"appeal": "23-2424", "winner": "Seagen"}],
+  [{"appeal": "24-2274", "winner": "Jazz Pharmaceuticals"}, {"appeal": "23-2177", "winner": "IngenioShare"}]
+ ]
+}

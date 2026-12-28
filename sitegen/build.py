@@ -1,7 +1,7 @@
-"""Build site/index.html and README.md from the results files. Every number on the page comes through here.
+"""Build site/index.html, site/details/index.html and README.md from the results files. Every number on them comes through here.
 
-python sitegen/build.py          write both
-python sitegen/build.py --check  fail if either is out of date
+python sitegen/build.py          write all three
+python sitegen/build.py --check  fail if any is out of date
 python sitegen/build.py --share  also write work/share.html; a 1200 x 627 screenshot of it is site/share.png"""
 import csv, datetime as dt, html, json, math, re, statistics, sys
 from pathlib import Path
@@ -58,11 +58,37 @@ def paths(case, line=60):
     return {k: "".join(v) for k, v in d.items()}
 
 
-def sheet(c):
-    """One argument for the share picture."""
-    d = paths(c)
-    return (f'<figure><div class="sheet"><svg viewBox="0 0 60 45" preserveAspectRatio="none"><path class="fj" d="{d[1]}"/><path class="fa" d="{d[2]}"/><path class="fe" d="{d[3]}"/></svg></div>'
-            f'<figcaption><b>{"Ruling reversed" if c["won"] else "Ruling stood"}</b>{c["appellee"]} up for {c["checked_minutes"]} minutes</figcaption></figure>')
+LINE = "The longer judges question the winner, the shakier the win."
+
+
+def front(cases, S, stopwatch):
+    """The short page: the story, the pairs in the game and the hundred marks."""
+    by, info = {r["num"]: r for r in S}, load("sitegen/front_cases.json")
+    checked = {h["case"].split("_")[0]: (h["rebuttal_words"] - h["appellee_words"]) / 60 for h in load("results/label_check.json")["handovers"] if h["rebuttal_words"]}
+    checked |= {c["appeal"]: c["appellee_minutes"] for c in cases}
+    pairs = []
+    for pair in info["pairs"]:
+        for k in pair:
+            r = by[k["appeal"]]
+            k["min"], k["fell"] = round(float(r["minB"])), int(r["y"])
+            assert round(checked[k["appeal"]]) == k["min"], k
+        assert sorted(k["fell"] for k in pair) == [0, 1], pair
+        pairs.append(pair)
+    assert any(max(p, key=lambda k: k["min"])["fell"] == 0 for p in pairs)  # one pair must show the rule failing
+    top = max(k["min"] for p in pairs for k in p)
+    pairs = [[dict(who=k["winner"], min=k["min"], width=round(100 * k["min"] / top, 1), fell=k["fell"]) for k in p] for p in pairs]
+    short, long = sorted((c for c in cases if "checked_minutes" in c), key=lambda c: c["checked_minutes"])
+    assert short["argued"] == long["argued"] and (short["won"], long["won"]) == (0, 1)
+    a, b = short["checked_minutes"], long["checked_minutes"]
+    return dict(line=LINE, short_who=short["appellee"], long_who=long["appellee"], short_min=a, long_min=b, short_w=f"{100 * a / b:.1f}",
+                story=f"Same day, same three judges. {short['appellee']} defended its win for about {a} minutes and kept it. {long['appellee']} took about {b} minutes and lost it.",
+                share_alt=f"An empty courtroom with three judges' chairs behind a long bench. The words over it say: {LINE}",
+                pairs=json.dumps(dict(miss=f"1\u00a0time in\u00a0{1 / (1 - stopwatch):.0f}", pairs=pairs), separators=(",", ":")).replace("</", "<\\/"))
+
+
+def marks(n):
+    """A hundred marks in ten rows, n of them filled."""
+    return "".join(f'<rect class="{"on" if i < n else "off"}" x="{i % 10 * 10 + .6:g}" y="{i // 10 * 10 + 2:g}" width="8.8" height="6"/>' for i in range(100))
 
 
 def values():
@@ -141,7 +167,7 @@ def values():
         low=pct(T["fifths"][0]["happened"]), high=pct(T["fifths"][4]["happened"]), low_k=T["fifths"][0]["wins"], low_n=T["fifths"][0]["n"], high_k=T["fifths"][4]["wins"], high_n=T["fifths"][4]["n"],
         judge_path=d1[1], appellant_path=d1[2], appellee_path=d1[3], first_from=esc(first["from"]),
         cases=json.dumps([{k: c[k] for k in ("appeal", "button", "appellant", "appellee", "from", "argued_text", "ruled_after_days", "says", "won", "p", "step", "change", "rebuttal", "audio", "ruling", "runs", "checked_minutes") if k in c} for c in cases], separators=(",", ":")).replace("</", "<\\/"),
-        sheets="".join(sheet(c) for c in sorted(cases[:2], key=lambda c: c["won"])), repo=REPO, court=COURT)
+        watch_pct=pct(A["minB"][0]), auc_n=round(100 * A["model"][0]), marks=marks(round(100 * A["model"][0])), repo=REPO, court=COURT, **front(cases, S, A["minB"][0]))
     return {k: str(x) for k, x in v.items()}
 
 
@@ -151,7 +177,7 @@ def fill(name, v):
 
 def render():
     v = values()
-    return {R / "site/index.html": fill("index.template.html", v), R / "README.md": fill("README.template.md", v)}
+    return {R / "site/index.html": fill("index.template.html", v), R / "site/details/index.html": fill("details.template.html", v), R / "README.md": fill("README.template.md", v)}
 
 
 if __name__ == "__main__":
@@ -159,7 +185,7 @@ if __name__ == "__main__":
     for path, text in render().items():
         if "--check" in sys.argv:
             if not path.exists() or path.read_text(encoding="utf8") != text:
-                stale.append(path.name)
+                stale.append(str(path.relative_to(R)))
         else:
             path.write_text(text, encoding="utf8", newline="\n")
     if "--share" in sys.argv:

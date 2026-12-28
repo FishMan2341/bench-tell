@@ -1,5 +1,8 @@
 import csv
 import datetime as dt
+import html
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -60,3 +63,59 @@ def test_every_forecast_is_listed_once():
 
 def test_site_and_readme_match_the_results():
     subprocess.run([sys.executable, str(R / "sitegen/build.py"), "--check"], check=True)
+
+
+def visible(page):
+    """The words a reader sees, screen by screen. Hidden scripts and picture descriptions are left out."""
+    body = re.sub(r"(?s)<(script|svg|picture)\b.*?</\1>", " ", page[page.index("<body"):])
+    parts = re.split(r"(?=<section\b|<footer\b)", body)
+    return [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", p))).strip() for p in parts]
+
+
+def test_front_page_is_short():
+    page = (R / "site/index.html").read_text(encoding="utf8")
+    screens = [len([w for w in t.split() if re.search(r"\w", w)]) for t in visible(page)]
+    assert sum(screens) <= 250 and max(screens) <= 60, screens
+    line = re.search(r"<h1>(.*?)</h1>", page)[1]
+    assert len(line.split()) <= 10
+    assert visible(page)[0] == f"Bench Tell {line} Scroll"
+
+
+def test_front_page_numbers_come_from_the_data():
+    """No digit is typed into the template or the script's sentences; the build fills them from the results."""
+    for text in visible((R / "sitegen/index.template.html").read_text(encoding="utf8")):
+        assert not re.search(r"\d", re.sub(r"{{\w+}}", "", text)), text
+    T = json.loads((R / "results/sealed_test.json").read_text(encoding="utf8"))["all"]
+    page = " ".join(visible((R / "site/index.html").read_text(encoding="utf8")))
+    assert f"{100 * T['auc']['model'][0]:.0f}%" in page and f"{100 * T['auc']['minB'][0]:.0f}%" in page and f"{T['n']} new cases" in page
+
+
+def test_game_pairs_match_the_scored_cases():
+    data = json.loads(re.search(r'id="data">(.*?)</script>', (R / "site/index.html").read_text(encoding="utf8"))[1])
+    scored = {r["num"]: r for r in csv.DictReader(open(R / "results/sealed_cases.csv", encoding="utf8"))}
+    info = json.loads((R / "sitegen/front_cases.json").read_text(encoding="utf8"))["pairs"]
+    longer_fell = []
+    for shown, pair in zip(data["pairs"], info, strict=True):
+        for a, b in zip(shown, pair, strict=True):
+            r = scored[b["appeal"]]
+            assert (a["who"], a["min"], a["fell"]) == (b["winner"], round(float(r["minB"])), int(r["y"]))
+        longer_fell.append(max(shown, key=lambda k: k["min"])["fell"])
+    assert 0 in longer_fell and 1 in longer_fell
+
+
+def test_links_and_old_addresses_work():
+    pages = {p: (R / "site" / p).read_text(encoding="utf8") for p in ("index.html", "details/index.html")}
+    ids = {p: set(re.findall(r'\bid="([^"]+)"', t)) for p, t in pages.items()}
+    for p, t in pages.items():
+        links = re.findall(r'(?:href|src)="([^"]+)"', t) + [u.split()[0] for s in re.findall(r'srcset="([^"]+)"', t) for u in s.split(",")]
+        for link in links:
+            if link.startswith(("http", "mailto")):
+                continue
+            path, _, anchor = link.partition("#")
+            target = ((R / "site" / p).parent / path).resolve() if path else R / "site" / p
+            target = target / "index.html" if target.is_dir() else target
+            assert target.exists(), (p, link)
+            if anchor:
+                assert anchor in ids[target.relative_to(R / "site").as_posix()], (p, link)
+    old = re.search(r"\^#\(([\w|]+)\)", pages["index.html"])[1].split("|")
+    assert set(old) == {"play", "test", "forecast", "who", "limits"} <= ids["details/index.html"]
